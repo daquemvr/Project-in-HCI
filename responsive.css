@@ -1,0 +1,52 @@
+/* Desktop */
+@media (min-width: 769px) {
+    .sidebar {
+        width: 250px;
+    }
+
+    .container {
+        margin-left: 250px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .container {
+        margin-left: 0;
+    }
+}
+
+/* Phone */
+@media (max-width: 480px) {
+    .header {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .camera-buttons {
+        flex-direction: column;
+    }
+
+    .camera-buttons button {
+        width: 100%;
+    }
+}

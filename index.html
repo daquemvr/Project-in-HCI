@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Snap-to-Stop Alarm</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<!-- =========================================
+     MOBILE OVERLAY
+========================================= -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+
+        <div class="logo-icon">
+            📸
+        </div>
+
+        <div>
+            <h2>Snap</h2>
+            <span>to Stop</span>
+        </div>
+
+    </div>
+
+
+    <nav class="sidebar-menu">
+
+        <a href="#dashboard" class="menu-item active" data-section="dashboard">
+            <span>🏠</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="#alarms" class="menu-item" data-section="alarms">
+            <span>⏰</span>
+            <span>Alarms</span>
+        </a>
+
+        <a href="#activities" class="menu-item" data-section="activities">
+            <span>📚</span>
+            <span>Activities</span>
+        </a>
+
+        <a href="#challenge" class="menu-item" data-section="challenge">
+            <span>📷</span>
+            <span>Snap Challenge</span>
+        </a>
+
+        <a href="#completed" class="menu-item" data-section="completed">
+            <span>✅</span>
+            <span>Completed</span>
+        </a>
+
+        <a href="#statistics" class="menu-item" data-section="statistics">
+            <span>📊</span>
+            <span>Statistics</span>
+        </a>
+
+        <a href="#settings" class="menu-item" data-section="settings">
+            <span>⚙️</span>
+            <span>Settings</span>
+        </a>
+
+        <a href="#about" class="menu-item" data-section="about">
+            <span>ℹ️</span>
+            <span>About</span>
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <button class="sidebar-button" id="themeButton">
+
+            <span id="themeIcon">🌙</span>
+
+            <span id="themeText">
+                Dark Mode
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================
+     MAIN AREA
+========================================= -->
+
+<div class="main-wrapper">
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="header">
+
+        <div class="header-left">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+
+            <div class="header-logo">
+
+                <span>📸</span>
+
+                <h1>
+                    Snap<span>-to-Stop</span>
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <nav class="top-navigation">
+
+            <a href="#dashboard">Home</a>
+
+            <a href="#alarms">Alarms</a>
+
+            <a href="#activities">Activities</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+
+        <div class="clock" id="currentClock">
+            00:00:00
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         CONTENT
+    ====================================== -->
+
+    <main class="container">
+
+
+        <!-- =================================
+             DASHBOARD
+        ================================== -->
+
+        <section
+            class="page-section active-section"
+            id="dashboard"
+        >
+
+            <section class="hero">
+
+                <div>
+
+                    <p class="small-title">
+                        SMART ALARM SYSTEM
+                    </p>
+
+                    <h2>
+                        Don't just wake up.
+                        <span>Snap it!</span>
+                    </h2>
+
+                    <p>
+                        Set your homework or activity schedule.
+                        When the alarm rings, capture the required
+                        object to automatically stop the alarm.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        id="createAlarmBtn"
+                    >
+                        ⏰ Create New Alarm
+                    </button>
+
+                </div>
+
+
+                <div class="hero-icon">
+                    📸
+                </div>
+
+            </section>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏰
+                    </div>
+
+                    <div>
+                        <h3 id="totalAlarms">
+                            0
+                        </h3>
+
+                        <p>
+                            Total Alarms
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📚
+                    </div>
+
+                    <div>
+                        <h3 id="totalActivities">
+                            0
+                        </h3>
+
+                        <p>
+                            Activities
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ✅
+                    </div>
+
+                    <div>
+                        <h3 id="totalCompleted">
+                            0
+                        </h3>
+
+                        <p>
+                            Completed
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🎯
+                    </div>
+
+                    <div>
+                        <h3 id="successRate">
+                            0%
+                        </h3>
+
+                        <p>
+                            Success Rate
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK INFORMATION -->
+
+            <section class="card">
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            How Snap-to-Stop Works
+                        </h2>
+
+                        <p>
+                            Complete these three simple steps.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="steps">
+
+                    <div class="step">
+
+                        <span>1</span>
+
+                        <h3>
+                            Set an Alarm
+                        </h3>
+
+                        <p>
+                            Choose an activity, date, and time.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <span>2</span>
+
+                        <h3>
+                            Snap the Object
+                        </h3>
+
+                        <p>
+                            When the alarm rings, find the
+                            requested object.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <span>3</span>
+
+                        <h3>
+                            Stop the Alarm
+                        </h3>
+
+                        <p>
+                            Capture the correct object to
+                            complete the challenge.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             ALARMS
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="alarms"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        SCHEDULE
+                    </p>
+
+                    <h2>
+                        My Alarms
+                    </h2>
+
+                    <p>
+                        Manage your upcoming alarms.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    id="createAlarmBtn2"
+                >
+                    ➕ Add Alarm
+                </button>
+
+            </div>
+
+
+            <!-- SET ALARM -->
+
+            <section class="card">
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        ⏰
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Set New Alarm
+                        </h2>
+
+                        <p>
+                            Create an alarm for your upcoming activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="alarmForm">
+
+                    <div class="form-group">
+
+                        <label for="activityName">
+                            Activity / Homework
+                        </label>
+
+                        <input
+                            type="text"
+                            id="activityName"
+                            placeholder="Example: Mathematics Homework"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="alarmDate">
+                                Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="alarmDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="alarmTime">
+                                Time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="alarmTime"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        ➕ Create Alarm
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- ALARM LIST -->
+
+            <section class="card">
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Upcoming Alarms
+                        </h2>
+
+                        <p>
+                            Your scheduled alarms.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="alarmList" class="alarm-list">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ⏰
+                        </div>
+
+                        <h3>
+                            No alarms yet
+                        </h3>
+
+                        <p>
+                            Create your first alarm.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             ACTIVITIES
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="activities"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        TASKS
+                    </p>
+
+                    <h2>
+                        Activities
+                    </h2>
+
+                    <p>
+                        Your scheduled homework and activities.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <section class="card">
+
+                <div id="activityList">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            📚
+                        </div>
+
+                        <h3>
+                            No activities yet
+                        </h3>
+
+                        <p>
+                            Create an alarm to add an activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             SNAP CHALLENGE
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="challenge"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        CAMERA
+                    </p>
+
+                    <h2>
+                        Snap Challenge
+                    </h2>
+
+                    <p>
+                        Practice your object recognition challenge.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <section class="card challenge-preview">
+
+                <div class="target-object large-target">
+                    🎯
+                </div>
+
+                <h2>
+                    Snap-to-Stop Challenge
+                </h2>
+
+                <p>
+                    When your alarm rings, you will receive
+                    a random object that you need to capture
+                    using your camera.
+                </p>
+
+                <button
+                    class="primary-btn"
+                    id="practiceChallenge"
+                >
+                    📷 Start Practice Challenge
+                </button>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             COMPLETED
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="completed"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        HISTORY
+                    </p>
+
+                    <h2>
+                        Completed
+                    </h2>
+
+                    <p>
+                        Your successfully completed alarms.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <section class="card">
+
+                <div id="completedList">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ✅
+                        </div>
+
+                        <h3>
+                            Nothing completed yet
+                        </h3>
+
+                        <p>
+                            Completed challenges will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             STATISTICS
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="statistics"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        PERFORMANCE
+                    </p>
+
+                    <h2>
+                        Statistics
+                    </h2>
+
+                    <p>
+                        Track your Snap-to-Stop performance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏰
+                    </div>
+
+                    <div>
+
+                        <h3 id="statAlarms">
+                            0
+                        </h3>
+
+                        <p>
+                            Alarms Created
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ✅
+                    </div>
+
+                    <div>
+
+                        <h3 id="statCompleted">
+                            0
+                        </h3>
+
+                        <p>
+                            Challenges Completed
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🎯
+                    </div>
+
+                    <div>
+
+                        <h3 id="statRate">
+                            0%
+                        </h3>
+
+                        <p>
+                            Success Rate
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SETTINGS
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="settings"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        CUSTOMIZATION
+                    </p>
+
+                    <h2>
+                        Settings
+                    </h2>
+
+                    <p>
+                        Customize your Snap-to-Stop experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <section class="card settings-card">
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>
+                            🔊 Alarm Sound
+                        </h3>
+
+                        <p>
+                            Enable or disable the alarm ringtone.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="soundToggle"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>
+                            🌙 Dark Mode
+                        </h3>
+
+                        <p>
+                            Change the appearance of the website.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="darkModeToggle"
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             ABOUT
+        ================================== -->
+
+        <section
+            class="page-section"
+            id="about"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        ABOUT THE PROJECT
+                    </p>
+
+                    <h2>
+                        About Snap-to-Stop
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <section class="card about-card">
+
+                <div class="about-icon">
+                    📸
+                </div>
+
+                <h2>
+                    Snap-to-Stop Alarm
+                </h2>
+
+                <p>
+                    Snap-to-Stop is a smart alarm website designed
+                    to help students remember their homework,
+                    activities, and important schedules.
+                </p>
+
+                <p>
+                    Instead of simply pressing a button to stop
+                    an alarm, users must find and capture a specific
+                    object using their camera.
+                </p>
+
+                <p>
+                    This encourages users to get out of bed,
+                    become active, and complete their task.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     ALARM OVERLAY
+========================================= -->
+
+<div
+    class="alarm-overlay"
+    id="alarmOverlay"
+>
+
+    <div class="alarm-box">
+
+        <div class="ring-animation">
+            🔔
+        </div>
+
+        <p class="alarm-label">
+            🚨 ALARM RINGING 🚨
+        </p>
+
+        <h2 id="ringingActivity">
+            Time to study!
+        </h2>
+
+        <p>
+            Complete the Snap Challenge to stop the alarm.
+        </p>
+
+
+        <div class="challenge">
+
+            <p class="challenge-label">
+                FIND THIS OBJECT:
+            </p>
+
+            <div
+                class="target-object"
+                id="targetObject"
+            >
+                📕
+            </div>
+
+            <h3 id="targetName">
+                BOOK
+            </h3>
+
+            <p class="challenge-description">
+                Use your camera and capture the object
+                shown above.
+            </p>
+
+        </div>
+
+
+        <div class="camera-container">
+
+            <video
+                id="camera"
+                autoplay
+                playsinline
+            ></video>
+
+            <canvas
+                id="canvas"
+                hidden
+            ></canvas>
+
+            <div
+                class="camera-placeholder"
+                id="cameraPlaceholder"
+            >
+
+                📷
+
+                <p>
+                    Camera is not active
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="camera-buttons">
+
+            <button
+                class="secondary-btn"
+                id="startCamera"
+            >
+                📷 Open Camera
+            </button>
+
+            <button
+                class="capture-btn"
+                id="captureButton"
+                disabled
+            >
+                📸 Capture Object
+            </button>
+
+        </div>
+
+
+        <p
+            class="verification"
+            id="verificationMessage"
+        >
+            Open the camera to begin.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     SUCCESS MODAL
+========================================= -->
+
+<div
+    class="success-overlay"
+    id="successOverlay"
+>
+
+    <div class="success-box">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>
+            Alarm Stopped!
+        </h2>
+
+        <p>
+            Great job! You successfully completed
+            the Snap-to-Stop challenge.
+        </p>
+
+        <button
+            class="primary-btn"
+            id="closeSuccess"
+        >
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="index..js"></script>
+
+</body>
+</html>
